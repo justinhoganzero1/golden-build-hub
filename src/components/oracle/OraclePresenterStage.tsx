@@ -69,6 +69,8 @@ export default function OraclePresenterStage({ state, image, userId, cue, onCueD
   blush?: "soft" | "full" | null;
 }) {
   const video = useRef<HTMLVideoElement>(null);
+  // Keep the portrait visible until this exact clip has a decoded frame.
+  const [readyClip, setReadyClip] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const [playBlocked, setPlayBlocked] = useState(false);
   const [thinkingPlayed, setThinkingPlayed] = useState(false);
@@ -166,9 +168,10 @@ export default function OraclePresenterStage({ state, image, userId, cue, onCueD
         data-ignore-app-mute={replyVideoUrl ? "true" : undefined}
         controls={!!replyVideoUrl}
         preload="auto"
+        onLoadedData={() => setReadyClip(plan.url + (cue ?? ""))}
         onEnded={plan.loop ? undefined : handleEnded}
         onError={() => setFailed(true)}
-        className={`absolute inset-0 motion-reduce:hidden ${framing}`}
+        className={`absolute inset-0 motion-reduce:hidden ${framing} ${readyClip === plan.url + (cue ?? "") ? "opacity-100" : "opacity-0"}`}
       />
     )}
     {/* Matches the framing of whatever is showing (still portrait or filmed clip), so the flush lands on her cheeks. */}
