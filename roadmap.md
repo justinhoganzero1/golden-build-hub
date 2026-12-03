@@ -1,4 +1,8 @@
 # Roadmap
+## Sign-in and Oracle entry recovery (2026-12-03)
+- [x] Check published phone sign-in and protected entry: form renders; hosted database/auth is paused and both session creation and SQL fail.
+- [ ] Unpause hosted service — waiting on Juzzy's explicit permission; no authentication bypass or app-code workaround.
+- [ ] Verify real signed-in entry and phone/desktop presenter visibility after the hosted service is restored.
 ## Personal plugins and AI connections (2026-11-27)
 - [ ] Add encrypted account-only custom API/webhook and remote MCP connections, with explicit approval before external calls.
 - [ ] Connect personal Gemini, OpenAI and Claude keys to working chat without member fallback to owner funds.
