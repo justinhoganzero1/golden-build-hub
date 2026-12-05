@@ -10,6 +10,7 @@ export interface SeoVariant {
   keywords: string[];
   safety: boolean;
   faqs: { q: string; a: string }[];
+  browserCta?: { label: string; destination: string; note: string };
 }
 
 export const SEO_VARIANTS: Record<string, SeoVariant> = {
@@ -515,14 +516,22 @@ export const SEO_VARIANTS: Record<string, SeoVariant> = {
   },
   "/ai-interview-coach": {
     path: "/ai-interview-coach",
-    title: "AI Interview Coach — Practise Real Job Interview Questions",
-    description: "Practise common job interview questions out loud with Oracle and get instant, friendly feedback on your answers. 7-day trial; from A$9.99/mo.",
-    h1: "AI Interview Practice",
-    tagline: "Practise answers out loud and get feedback.",
-    keywords: ["ai interview coach", "ai mock interview", "interview practice ai", "ai job coach"],
+    title: "AI Interview Coach — Spoken Mock Interview Practice in Your Browser",
+    description: "Practise job interview answers by voice or text with Oracle Lunar in your browser. Sign-up required. Eligible 7-day chat trial with your own Gemini key; Plus A$9.99/mo.",
+    h1: "AI Interview Coach",
+    tagline: "Oracle Lunar is an AI interview coach for practising job interview answers by voice or text in your browser. Ask for one question at a time and constructive feedback before your next interview.",
+    keywords: ["ai interview coach", "spoken mock interview practice", "browser interview practice", "behavioural interview practice", "ai job coach"],
+    browserCta: {
+      label: "Start interview practice",
+      destination: "/oracle?ask=" + encodeURIComponent("Help me practise a job interview. Ask what role I am applying for, then ask one question at a time and give constructive feedback after each answer."),
+      note: "18+ · Sign-up required · Eligible 7-day chat trial with your own Gemini key. Basic device voice during trial; premium voice on Plus/Pro. Plus A$9.99/mo; Pro A$24.99/mo. No download needed.",
+    },
     safety: false,
     faqs: [
-      { q: "Can I practise by voice?", a: "Yes. On Plus you can speak your answers and Oracle replies out loud." },
+      { q: "Can I practise by voice in my browser?", a: "Yes, in browsers that support speech recognition, after you allow microphone access. You can also type your answers. Trial chat uses basic device voice; Plus and Pro offer premium voice." },
+      { q: "Is AI interview practice free?", a: "Eligible new members can try Oracle chat for 7 days using their own Gemini key. Sign-up is required and the trial does not require a card check. Without a key, Free provides a scripted welcome, not AI interview feedback. After the trial, AI chat requires Plus from A$9.99/month or Pro at A$24.99/month, with included credits and wallet top-ups for extra usage." },
+      { q: "What interview questions can I practise?", a: "Ask Oracle for behavioural, technical or situational questions tailored to the role you describe. Request one question at a time and feedback on the clarity and relevance of your answer. AI feedback is not a guarantee of a job offer." },
+      { q: "Do I need to install an app?", a: "No. Create your own Oracle Lunar account in your browser. The Start interview practice button opens Oracle with an interview request ready to send; nothing is generated until you choose to send it." },
     ],
   },
   "/ai-cooking-assistant": {

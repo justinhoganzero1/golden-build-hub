@@ -31,6 +31,7 @@ import greetingClip from "@/assets/avatars/oracle-clip-greeting.webm";
 import adVideo from "@/assets/videos/oracle-lunar-ad2c-web.mp4.asset.json";
 import adPoster from "@/assets/videos/oracle-lunar-ad2c-poster.jpg.asset.json";
 import PublicToolHooks from "@/components/PublicToolHooks";
+import type { SeoVariant } from "@/lib/seoPages";
 
 /**
  * Public front door laid out like an app-store listing. Visitors install the
@@ -65,7 +66,7 @@ const isInAppBrowser = () =>
   typeof navigator !== "undefined" && /FBAN|FBAV|Instagram|Line\/|TikTok|Snapchat|LinkedInApp|Twitter/i.test(navigator.userAgent);
 
 /** extra: page-specific sections shown under the listing (used by the search pages). */
-export default function AppStorePage({ extra }: { extra?: ReactNode } = {}) {
+export default function AppStorePage({ extra, searchIntro }: { extra?: ReactNode; searchIntro?: SeoVariant } = {}) {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { isAdmin } = useIsAdmin();
@@ -207,6 +208,19 @@ export default function AppStorePage({ extra }: { extra?: ReactNode } = {}) {
             </div>
           </section>
 
+          {searchIntro?.browserCta && (
+            <section className="mt-6" aria-labelledby="interview-heading">
+              <h2 id="interview-heading" className="text-2xl font-bold">{searchIntro.h1}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{searchIntro.tagline}</p>
+              <Button asChild variant="browser" size="lg" className="mt-4 min-h-12 h-auto w-full whitespace-normal text-center sm:w-auto">
+                <Link to={user ? searchIntro.browserCta.destination : `/sign-in?mode=signup&redirect=${encodeURIComponent(searchIntro.browserCta.destination)}`}>
+                  <Volume2 className="h-5 w-5" />{searchIntro.browserCta.label}
+                </Link>
+              </Button>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{searchIntro.browserCta.note}</p>
+            </section>
+          )}
+
           {/* Stats row */}
           <section className="mt-6 flex items-stretch overflow-x-auto rounded-xl border border-border/60 bg-card/40 py-3 text-center [scrollbar-width:none]">
             {[
@@ -242,12 +256,12 @@ export default function AppStorePage({ extra }: { extra?: ReactNode } = {}) {
                 Prefer the Android app file instead? Download it
               </button>
             )}
-            <Button asChild variant="secondary" size="lg" className="mt-3 h-12 w-full text-base font-semibold sm:max-w-xs">
+            {!searchIntro?.browserCta && <Button asChild variant="secondary" size="lg" className="mt-3 h-12 w-full text-base font-semibold sm:max-w-xs">
               <Link to={user ? "/oracle" : "/sign-in"}>
                 <Sparkles className="mr-2 h-5 w-5" />Try it free — no download
               </Link>
-            </Button>
-            <p className="mt-1 text-xs text-muted-foreground">Use Oracle right here in your browser with a free account — nothing to install.</p>
+            </Button>}
+            {!searchIntro?.browserCta && <p className="mt-1 text-xs text-muted-foreground">Use Oracle right here in your browser with a free account — nothing to install.</p>}
           </section>
 
           {/* Video ad — loads only when played, so the page stays quick */}

@@ -44,6 +44,7 @@ export function seoStaticHtml(
     `<h1>${esc(v.h1)}</h1>`,
     `<p>${esc(v.tagline)}</p>`,
     `<p>${esc(v.description)}</p>`,
+    ...(v.browserCta ? [`<p><a href="/sign-in?mode=signup&amp;redirect=${encodeURIComponent(v.browserCta.destination)}">${esc(v.browserCta.label)}</a></p>`, `<p>${esc(v.browserCta.note)}</p>`] : []),
     `<p><a href="/download">Download Oracle Lunar free</a></p>`,
     `<h2>Frequently asked questions</h2>`,
     ...faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`),

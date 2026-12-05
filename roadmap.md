@@ -1,4 +1,9 @@
 # Roadmap
+## Interview search page (2026-12-06)
+- [x] Improve interview-specific search title, definition, practical questions and honest trial/voice/pricing details.
+- [x] Add a prominent blue practice button opening account creation with an interview request ready to send in canonical Oracle; preserve access protections.
+- [x] Verify phone/desktop blue button, account-creation handoff and signed-in test member's unsent interview request; 14 tests pass.
+- [ ] Publish updated interview page — waiting on Juzzy's publication approval; no Google ranking result claimed.
 ## Sign-in and Oracle entry recovery (2026-12-03)
 - [x] Check published phone sign-in and protected entry: form renders; hosted database/auth is paused and both session creation and SQL fail.
 - [x] Unpause hosted service with Juzzy's explicit permission; auth and database now healthy.

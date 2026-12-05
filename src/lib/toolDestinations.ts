@@ -6,6 +6,7 @@
 export const askOracle = (prompt: string) => `/oracle?ask=${encodeURIComponent(prompt)}`;
 
 export const SEO_TOOL_DESTINATIONS: Record<string, string> = {
+  "/ai-workspace": "/oracle",
   "/ai-chat-companion": "/oracle",
   "/ai-friend": "/oracle",
   "/free-ai-chat": "/oracle",

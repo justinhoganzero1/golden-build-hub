@@ -38,7 +38,7 @@ function SeoLandingContent() {
       name: variant.h1,
       url: `https://oraclelunar.com${variant.path}`,
       description: variant.description,
-      applicationCategory: "LifestyleApplication",
+      applicationCategory: variant.browserCta ? "BusinessApplication" : "LifestyleApplication",
       operatingSystem: "Web, iOS, Android",
       offers: [
         { "@type": "Offer", name: "Free", price: "0", priceCurrency: "AUD" },
@@ -64,7 +64,7 @@ function SeoLandingContent() {
         path={variant.path}
         jsonLd={jsonLd}
       />
-      <AppStorePage extra={
+      <AppStorePage searchIntro={variant} extra={
       <div className="text-foreground border-t border-border/60">
         {/* Topic */}
         <section className="container mx-auto px-4 pt-12 pb-12 text-center max-w-4xl">
@@ -74,10 +74,10 @@ function SeoLandingContent() {
           <h2 className="text-3xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
             {variant.h1}
           </h2>
-          <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">{variant.tagline}</p>
+          <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">{variant.browserCta ? "Prepare for behavioural, technical and situational questions tailored to your role." : variant.tagline}</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
-            <Button size="lg" onClick={toTop} className="text-base">
-              <MessageCircle className="w-5 h-5 mr-2" /> Get the app
+            <Button size="lg" variant={variant.browserCta ? "browser" : "default"} onClick={variant.browserCta ? () => navigate(`/sign-in?mode=signup&redirect=${encodeURIComponent(variant.browserCta?.destination ?? "/oracle")}`) : toTop} className="text-base">
+              <MessageCircle className="w-5 h-5 mr-2" /> {variant.browserCta?.label ?? "Get the app"}
             </Button>
             <Button size="lg" variant="outline" onClick={() => navigate("/ad")}>
               Watch the ad
@@ -142,10 +142,10 @@ function SeoLandingContent() {
 
         {/* CTA */}
         <section className="container mx-auto px-4 py-16 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to meet your AI companion?</h2>
-          <p className="text-muted-foreground mb-6">Free to download. Chat with Oracle from A$9.99 a month.</p>
-          <Button size="lg" onClick={toTop}>
-            <MessageCircle className="w-5 h-5 mr-2" /> Get the app
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">{variant.browserCta ? "Ready for your next interview?" : "Ready to meet your AI companion?"}</h2>
+          <p className="text-muted-foreground mb-6">{variant.browserCta?.note ?? "Free to download. Chat with Oracle from A$9.99 a month."}</p>
+          <Button size="lg" variant={variant.browserCta ? "browser" : "default"} onClick={toTop}>
+            <MessageCircle className="w-5 h-5 mr-2" /> {variant.browserCta ? "Back to interview practice" : "Get the app"}
           </Button>
         </section>
 
