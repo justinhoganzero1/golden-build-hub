@@ -162,3 +162,7 @@
 - [x] Public Oracle News pages (/news) — stories appear only when Juzzy taps "Publish to website"
 - [ ] Marketing content planner — not built this round (social post drafts already exist)
 - [ ] Publish so the newsroom upgrade and /news go live — waits on Juzzy saying publish
+
+## Landing page buttons (2026-12-07)
+- [x] Install + "Try it free" buttons lit lightning-blue with a cyberpunk neon halo underneath (shared `.neon-blue-btn` class, also on the sticky bottom bar)
+- [ ] Publish so the glowing buttons go live on oraclelunar.com — waits on Juzzy saying publish

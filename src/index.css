@@ -2362,3 +2362,107 @@ html.tv-mode, html.tv-mode body { cursor: none; }
     will-change: auto !important;
   }
 }
+
+/* ── Cyberpunk neon buttons ──────────────────────────────────────────────
+   The download page's Install / Try-it-free buttons: lightning-blue fill with
+   a real neon halo pooling underneath (blurred pseudo-elements, no extra
+   markup). One class so the hero button and the sticky bottom bar button
+   always look identical. */
+.neon-blue-btn {
+  position: relative;
+  isolation: isolate;
+  border-width: 2px !important;
+  border-color: hsl(188 100% 68%) !important;
+  background-image: linear-gradient(180deg, hsl(192 100% 62%), hsl(202 100% 52%) 55%, hsl(214 100% 46%)) !important;
+  color: #fff !important;
+  text-shadow: 0 0 12px hsl(188 100% 82% / 0.95), 0 0 26px hsl(200 100% 70% / 0.7);
+  box-shadow:
+    0 0 0 1px hsl(188 100% 78% / 0.85),
+    0 0 14px hsl(190 100% 60% / 0.85),
+    inset 0 1px 0 hsl(188 100% 92% / 0.7),
+    inset 0 -10px 22px hsl(210 100% 40% / 0.55),
+    0 12px 30px -8px hsl(192 100% 55% / 0.9),
+    0 26px 60px -14px hsl(205 100% 50% / 0.8) !important;
+  animation: neonBlueUnderglow 2.4s ease-in-out infinite;
+}
+
+/* The neon tube: a bright blurred bar sitting just under the button. */
+.neon-blue-btn::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -7px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, hsl(188 100% 72% / 0.95) 18%, hsl(196 100% 62% / 1) 50%, hsl(188 100% 72% / 0.95) 82%, transparent);
+  filter: blur(5px);
+  pointer-events: none;
+  z-index: -1;
+  animation: neonTube 2.4s ease-in-out infinite;
+}
+
+/* The halo: a wide blurred pool of light spreading underneath. */
+.neon-blue-btn::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: -26px;
+  height: 40px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at 50% 40%, hsl(190 100% 60% / 0.95), hsl(202 100% 52% / 0.6) 45%, transparent 75%);
+  filter: blur(16px);
+  pointer-events: none;
+  z-index: -2;
+  animation: neonHalo 2.4s ease-in-out infinite;
+}
+
+.neon-blue-btn:hover,
+.neon-blue-btn:focus-visible {
+  background-image: linear-gradient(180deg, hsl(186 100% 70%), hsl(198 100% 60%) 55%, hsl(210 100% 52%)) !important;
+  box-shadow:
+    0 0 0 1px hsl(188 100% 88% / 1),
+    0 0 22px hsl(190 100% 66% / 1),
+    inset 0 1px 0 hsl(188 100% 96% / 0.85),
+    inset 0 -10px 22px hsl(210 100% 44% / 0.6),
+    0 14px 36px -8px hsl(192 100% 58% / 1),
+    0 30px 72px -14px hsl(205 100% 54% / 0.9) !important;
+}
+
+@keyframes neonBlueUnderglow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px hsl(188 100% 78% / 0.85),
+      0 0 14px hsl(190 100% 60% / 0.85),
+      inset 0 1px 0 hsl(188 100% 92% / 0.7),
+      inset 0 -10px 22px hsl(210 100% 40% / 0.55),
+      0 12px 30px -8px hsl(192 100% 55% / 0.9),
+      0 26px 60px -14px hsl(205 100% 50% / 0.8);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px hsl(188 100% 88% / 1),
+      0 0 24px hsl(190 100% 66% / 1),
+      inset 0 1px 0 hsl(188 100% 96% / 0.85),
+      inset 0 -10px 22px hsl(210 100% 44% / 0.6),
+      0 14px 36px -8px hsl(192 100% 58% / 1),
+      0 30px 70px -14px hsl(205 100% 54% / 0.9);
+  }
+}
+
+@keyframes neonTube {
+  0%, 100% { opacity: 0.75; transform: scaleX(0.92); }
+  50% { opacity: 1; transform: scaleX(1.02); }
+}
+
+@keyframes neonHalo {
+  0%, 100% { opacity: 0.65; transform: translateY(0) scale(1); }
+  50% { opacity: 1; transform: translateY(4px) scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-blue-btn,
+  .neon-blue-btn::before,
+  .neon-blue-btn::after { animation: none; }
+}
