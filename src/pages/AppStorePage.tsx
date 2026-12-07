@@ -239,7 +239,7 @@ export default function AppStorePage({ extra, searchIntro }: { extra?: ReactNode
           {/* Install */}
           <section ref={mainButtonRef} className="mt-6">
             <div className="flex gap-3">
-              <Button onClick={handleInstall} size="lg" className="h-12 flex-1 text-base font-semibold sm:max-w-xs">
+              <Button onClick={handleInstall} variant="browser" size="lg" className="h-12 flex-1 text-base font-semibold shadow-[0_4px_24px_hsl(205_90%_62%/0.45)] sm:max-w-xs">
                 <Download className="mr-2 h-5 w-5" />{installLabel}
               </Button>
               <Button onClick={share} variant="outline" size="lg" className="h-12 px-4" aria-label="Share Oracle Lunar">
@@ -256,7 +256,7 @@ export default function AppStorePage({ extra, searchIntro }: { extra?: ReactNode
                 Prefer the Android app file instead? Download it
               </button>
             )}
-            {!searchIntro?.browserCta && <Button asChild variant="secondary" size="lg" className="mt-3 h-12 w-full text-base font-semibold sm:max-w-xs">
+            {!searchIntro?.browserCta && <Button asChild variant="browser" size="lg" className="mt-3 h-12 w-full text-base font-semibold shadow-[0_4px_24px_hsl(205_90%_62%/0.45)] sm:max-w-xs">
               <Link to={user ? "/oracle" : "/sign-in"}>
                 <Sparkles className="mr-2 h-5 w-5" />Try it free — no download
               </Link>
@@ -453,7 +453,7 @@ export default function AppStorePage({ extra, searchIntro }: { extra?: ReactNode
               <div className="truncate text-sm font-semibold">Oracle Lunar</div>
               <div className="truncate text-xs text-muted-foreground">Free · In-app purchases</div>
             </div>
-            <Button onClick={handleInstall} className="font-semibold"><Download className="mr-1.5 h-4 w-4" />{installLabel}</Button>
+            <Button onClick={handleInstall} variant="browser" className="font-semibold shadow-[0_4px_24px_hsl(205_90%_62%/0.45)]"><Download className="mr-1.5 h-4 w-4" />{installLabel}</Button>
           </div>
         </div>
       )}
