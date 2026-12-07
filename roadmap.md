@@ -1,4 +1,7 @@
 # Roadmap
+## Public opening page (2026-12-07)
+- [ ] Keep browser home and /index on the Play Store-style listing, including signed-in previews; do not wait for session loading.
+- [ ] Verify browser entry and preserve installed-app entry; publication still requires approval.
 ## Interview search page (2026-12-06)
 - [x] Improve interview-specific search title, definition, practical questions and honest trial/voice/pricing details.
 - [x] Add a prominent blue practice button opening account creation with an interview request ready to send in canonical Oracle; preserve access protections.

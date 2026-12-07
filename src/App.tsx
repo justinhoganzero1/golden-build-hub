@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { rootEntry } from "@/lib/rootEntry";
 import { recordSiteArrival } from "@/lib/siteArrival";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
@@ -189,19 +190,17 @@ const isInstalledApp = () =>
     (window as Window & { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.() === true);
 const RootRoute = () => {
   const { user, loading } = useAuth();
-  const location = useLocation();
-  if (loading) return <Loading />;
-  if (user) {
+  const entry = rootEntry(isInstalledApp(), loading, Boolean(user));
+  if (entry === "loading") return <Loading />;
+  if (!loading && user) {
     // Just back from Google sign-in: finish on the sign-in screen, which routes them on.
     let oauthReturn: string | null = null;
     try { oauthReturn = sessionStorage.getItem("oracle-oauth-return"); sessionStorage.removeItem("oracle-oauth-return"); } catch { /* private mode */ }
     if (oauthReturn) return <Navigate to={`/sign-in${oauthReturn === "?" ? "" : oauthReturn}`} replace />;
-    // Installed app, or a Home button pressed inside the app (not a fresh visit
-    // from the internet): go to Oracle instead of the store page.
-    if (isInstalledApp() || location.key !== "default") return <Navigate to="/oracle" replace />;
   }
+  if (entry === "oracle") return <Navigate to="/oracle" replace />;
   // The installed app greets with Oracle instead of the store listing.
-  if (isInstalledApp()) return <PublicWelcomePage />;
+  if (entry === "welcome") return <PublicWelcomePage />;
   // Every browser visitor — signed in or not — lands on the Play Store-style
   // download page ("Open app" takes members to Oracle); the funny ad stays at /ad.
   return <AppStorePage />;
